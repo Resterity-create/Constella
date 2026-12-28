@@ -1,0 +1,33 @@
+[package]
+name = "constella"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Constellation synced lyrics visualizer with glowing edge aura and album-art shaders for Wayland/Linux"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts"] }
+tokio = { version = "1", features = ["sync"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "blocking"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+regex = "1"
+directories = "5"
+sha2 = "0.10"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+eframe = { version = "0.31", default-features = false, features = ["glow", "wayland", "x11", "default_fonts"] }
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "macros"] }
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+smithay-client-toolkit = { version = "0.19", default-features = false }
+wayland-client = { version = "0.31", features = ["system", "dlopen"] }
+wayland-sys = { version = "0.31", features = ["egl", "dlopen"] }
+khronos-egl = { version = "6.0", features = ["dynamic"] }
+libloading = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = "symbols"
